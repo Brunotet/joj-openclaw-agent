@@ -1,0 +1,7 @@
+{
+  "name": "joj-openclaw-agent",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "bash scripts/sync.sh",
+  "forwardPorts": [18789]
+}
