@@ -1,0 +1,12 @@
+model_list:
+  - model_name: qwen
+    litellm_params: { model: openai/qwen/qwen4-35b-a3b-uncensored, api_base: "https://api.inferway.ai/v1", api_key: os.environ/INFERWAY_API_KEY }
+  - model_name: glm
+    litellm_params: { model: openai/glm-5.3-flash-uncensored, api_base: "https://api.malibu.tech/v1", api_key: os.environ/MALIBU_API_KEY, max_parallel_requests: 1 }
+  - model_name: freeai
+    litellm_params: { model: openai/free-ai, api_base: "https://api.apisfreellm.com/v1", api_key: none }
+litellm_settings:
+  drop_params: true
+  telemetry: false
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
