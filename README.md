@@ -1,24 +1,10 @@
 # joj-openclaw-agent
+OpenClaw with a "council" model: one model does the work, three check every final answer.
 
-OpenClaw in GitHub Codespaces, running on free LLM APIs.
+**Public repo: never commit keys.** Keys live in Codespaces secrets.
 
-**This repo is public. Never put API keys in it.**
-
-## Use it
-
-1. Add each key in GitHub Settings > Codespaces > Secrets and give this repo access.
-2. Add the provider and its models to `providers.json`, strongest model first.
-3. Stop and start the Codespace, then run `openclaw chat` in its terminal.
-
-## providers.json example
-
-```json
-{
-  "providers": {
-    "myprovider": { "baseUrl": "https://example.com/v1", "keyEnv": "MYPROVIDER_API_KEY" }
-  },
-  "models": ["myprovider/strong-model", "myprovider/fast-model"]
-}
-```
-
-When a model hits its limit, OpenClaw moves to the next one in the list.
+- Talk to it: `openclaw chat` in the Codespace terminal.
+- Models: `litellm.yaml`. Roles (driver, reviewers, finalizer): `providers.json`. Restart the Codespace after changes.
+- Video: `node render/render.mjs scene.js out.mp4`
+- Safety: everything listens on 127.0.0.1 with a random key, and there is a daily budget (600 calls, 3,000,000 tokens).
+- Test results: `status/`
