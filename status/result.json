@@ -1,0 +1,32 @@
+{
+ "versions": {
+  "openclaw": "OpenClaw 2026.12.21 (65b513a)",
+  "litellm": "LiteLLM: Current Version = 1.115.1",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "models": {
+  "qwen": {
+   "status": 200,
+   "s": 9,
+   "text": "OK"
+  },
+  "glm": {
+   "status": 429,
+   "s": 38,
+   "text": "litellm.RateLimitError: RateLimitError: OpenAIException - This model is temporarily busy. Please try again shortly.\n\nLiteLLM: model group 'glm' failed with the "
+  },
+  "freeai": {
+   "status": 200,
+   "s": 0,
+   "text": "OK"
+  }
+ },
+ "security": {
+  "councilNoKey": 401,
+  "routerNoKey": 401
+ },
+ "setupLog": "                       |  60% of 131.6 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 131.6 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 131.6 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 131.6 MiB\n|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 131.6 MiB\nChrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/node/.cache/ms-playwright/chromium_headless_shell-1260\n",
+ "stage": "checks",
+ "at": "2026-12-26T17:13:21.957Z",
+ "councilLog": "2026-12-26T17:12:06.478Z council on 127.0.0.1:4100\n"
+}
