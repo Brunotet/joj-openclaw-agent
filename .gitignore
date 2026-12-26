@@ -3,3 +3,6 @@
 *.key
 openclaw.json
 memory/
+render/node_modules/
+render/package.json
+render/package-lock.json
