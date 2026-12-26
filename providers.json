@@ -1,4 +1,6 @@
 {
-  "providers": {},
-  "models": []
+  "driver": ["qwen", "glm", "freeai"],
+  "reviewers": ["qwen", "glm", "freeai"],
+  "finalizer": ["qwen", "glm"],
+  "advisory": ["freeai"]
 }
