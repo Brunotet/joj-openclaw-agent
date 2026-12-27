@@ -9,7 +9,7 @@ execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', video, '-vf', "select=
 const key = process.env.LITELLM_MASTER_KEY || readFileSync(homedir() + '/.agent/env', 'utf8').match(/LITELLM_MASTER_KEY=(\S+)/)[1];
 const res = await fetch('http://127.0.0.1:4000/v1/chat/completions', {
   method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-  body: JSON.stringify({ model: 'qwen', max_tokens: 3000, messages: [{ role: 'user', content: [
+  body: JSON.stringify({ model: 'qwen', max_tokens: 12000, messages: [{ role: 'user', content: [
     { type: 'text', text: `These are 4 frames in time order from one video. It should show: ${want}. Describe what you actually see, say whether the objects move between frames, list visual faults, and end with PASS or FAIL.` },
     { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + readFileSync(sheet).toString('base64') } }] }] }),
 });

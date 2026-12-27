@@ -25,7 +25,7 @@ await page.route('**/*', (r) => {
   if (p === '/favicon.ico') return r.fulfill({ status: 204 });
   const file = p === '/scene.js' ? resolve(scene)
     : p.startsWith('/three/') ? join(here, 'node_modules/three/build', p.slice(7))
-    : p.startsWith('/addons/') ? join(here, 'node_modules/three/examples/jsm', p.slice(8)) : null;
+    : p.startsWith('/assets/') ? join(here, 'assets', p.slice(8)) : p.startsWith('/addons/') ? join(here, 'node_modules/three/examples/jsm', p.slice(8)) : null;
   if (!file || !existsSync(file)) return r.fulfill({ status: 404, body: '' });
   return r.fulfill({ contentType: 'text/javascript', body: readFileSync(file) });
 });

@@ -33,7 +33,7 @@ async function once(model, messages, extra) {
   checkBudget(); spend(1, estimate(messages));
   let content = '', finish = null, buf = ''; const tools = [];
   const res = await fetch(LLM + '/chat/completions', {
-    method: 'POST', signal: AbortSignal.timeout(+(env.ROUND_MS || 175000)),
+    method: 'POST', signal: AbortSignal.timeout(+(env.ROUND_MS || 600000)),
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (env.LITELLM_MASTER_KEY || 'x') },
     body: JSON.stringify({ model, messages, max_tokens: 8192, ...extra, stream: true }),
   });
@@ -136,7 +136,7 @@ const clean = (list) => list.map((m) => {
 async function run(body) {
   const messages = clean(body.messages);
   const extra = body.tools?.length ? { tools: body.tools, ...(body.tool_choice && { tool_choice: body.tool_choice }) } : {};
-  const request = text([...messages].reverse().find((m) => m.role === 'user')?.content).slice(0, 12000);
+  const request = text([...messages].reverse().find((m) => m.role === 'user')?.content).slice(0, 40000);
   let d;
   try { d = await first(roles.driver, messages, extra); }
   catch (e) { if (e.budget) throw e; return { content: await lastResort(request), tool_calls: [] }; }
