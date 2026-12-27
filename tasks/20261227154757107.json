@@ -3,8 +3,8 @@
  "type": "video",
  "prompt": "An 8 second vertical video: the robot character dancing on a neon disco stage with bouncing balls, spinning rings, floating cubes and sweeping coloured lights. High visual quality.",
  "status": "running",
- "starts": 1,
- "note": "round 1 failed: The dancer leaves the frame at t=0.88\n",
+ "starts": 2,
+ "note": "started",
  "usedAgent": true,
  "round": 1,
  "error": "The dancer leaves the frame at t=0.88\n"
