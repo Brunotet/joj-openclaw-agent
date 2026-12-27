@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const [scene, out = 'out.mp4'] = process.argv.slice(2);
+const [scene, out = 'out.mp4', check] = process.argv.slice(2);
 const html = `<!doctype html><body style="margin:0;background:#000;overflow:hidden">
 <script type="importmap">{"imports":{"three":"http://scene.local/three/three.module.js","three/addons/":"http://scene.local/addons/"}}</script>
 <script type="module" src="http://scene.local/scene.js"></script></body>`;
@@ -16,6 +16,7 @@ const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+await page.addInitScript(() => { window.requestAnimationFrame = () => 0; }); // only renderFrame may draw
 await page.route('**/*', (r) => {
   const u = new URL(r.request().url());
   if (u.hostname !== 'scene.local') return r.abort();
@@ -33,9 +34,11 @@ await page.waitForFunction(() => typeof window.renderFrame === 'function', null,
   .catch(() => fail('window.renderFrame was not defined. ' + errors.join(' | ')));
 const seconds = Math.min(10, await page.evaluate(() => window.DURATION || 6));
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '24', '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '25', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+const test = check ? readFileSync(check, 'utf8') : null;
 for (let i = 0; i < seconds * 24; i++) {
   await page.evaluate((t) => window.renderFrame(t), i / 24).catch((e) => errors.push(e.message));
   if (errors.length) fail(errors.slice(0, 3).join(' | '));
+  if (test) { const bad = await page.evaluate(`(${test})(${i / 24}, ${i === seconds * 24 - 1})`); if (bad) fail(bad); }
   const shot = await page.screenshot({ type: 'jpeg', quality: 90 });
   if (!ff.stdin.write(shot)) await new Promise((r) => ff.stdin.once('drain', r));
 }
