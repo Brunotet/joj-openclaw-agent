@@ -25,8 +25,8 @@
   "councilNoKey": 401,
   "routerNoKey": 401
  },
- "stage": "fix2",
- "at": "2026-12-27T10:44:41.587Z",
+ "stage": "video",
+ "at": "2026-12-27T10:44:43.386Z",
  "scriptBy": "openclaw agent",
  "videoBy": "qwen",
  "usage": {
@@ -35,5 +35,7 @@
   "tokens": 0
  },
  "fix1": "council: window.renderFrame was not defined. Unexpected identifier 'failed'",
- "fix2": "qwen: passed the physics test"
+ "fix2": "qwen: passed the physics test",
+ "passed": true,
+ "video": "format|duration=6.000000|size=139565"
 }
