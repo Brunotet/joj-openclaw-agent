@@ -25,8 +25,8 @@
   "councilNoKey": 401,
   "routerNoKey": 401
  },
- "stage": "render",
- "at": "2026-12-27T05:38:52.999Z",
+ "stage": "video",
+ "at": "2026-12-27T05:38:54.945Z",
  "councilLog": "2026-12-26T17:12:06.478Z council on 127.0.0.1:4100\n2026-12-26T17:13:49.497Z driver qwen tools\n2026-12-26T17:14:03.322Z driver qwen answer\n2026-12-26T17:15:01.759Z reviewed by qwen,glm,freeai\n",
  "scriptBy": "openclaw agent",
  "foundFromLastRun": {
@@ -34,5 +34,6 @@
   "video": false
  },
  "videoBy": "agent scene, rendered by the test",
- "render": "ok"
+ "render": "ok",
+ "video": "stream|width=720|height=1280|\nformat|duration=6.000000|size=136388"
 }
