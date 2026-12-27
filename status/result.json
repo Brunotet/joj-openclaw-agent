@@ -25,13 +25,14 @@
   "councilNoKey": 401,
   "routerNoKey": 401
  },
- "stage": "fix-start",
- "at": "2026-12-27T10:36:33.199Z",
+ "stage": "fix1",
+ "at": "2026-12-27T10:42:07.129Z",
  "scriptBy": "openclaw agent",
- "videoBy": "agent scene, rendered by the test",
+ "videoBy": "council",
  "usage": {
   "day": "2026-12-27",
   "calls": 0,
   "tokens": 0
- }
+ },
+ "fix1": "council: window.renderFrame was not defined. Unexpected identifier 'failed'"
 }
