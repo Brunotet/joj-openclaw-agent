@@ -2,9 +2,9 @@
  "id": "20261227154757107",
  "type": "video",
  "prompt": "An 8 second vertical video: the robot character dancing on a neon disco stage with bouncing balls, spinning rings, floating cubes and sweeping coloured lights. High visual quality.",
- "status": "pending",
- "starts": 4,
- "note": "will resume: qwen: fetch failed",
+ "status": "running",
+ "starts": 5,
+ "note": "started",
  "usedAgent": true,
  "round": 2,
  "error": "qwen: fetch failed"
