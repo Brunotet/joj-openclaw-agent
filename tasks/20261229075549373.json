@@ -2,7 +2,7 @@
  "id": "20261229075549373",
  "type": "code",
  "prompt": "CAPABILITY PROBE (read-only, create nothing else). Write a short factual report to tasks/done/<this task id>.md answering: (1) every skill, plugin, MCP server and CLI tool you have installed that relates to 3D, Blender, bpy, glTF/FBX, animation, motion generation (text-to-motion, SMPL, BVH), image/vision, ffmpeg; give names and versions. (2) Can you run Blender headless (bpy) in this Codespace and render a PNG? Which Blender version? (3) Do you have GPU access? (4) Can you reach github.com, huggingface.co, pypi.org? (5) Can you look at an image (vision) and judge it? (6) What is the typical time from task start to the result being committed? (7) Can you write a Python script that builds a low-poly cooking cauldron in bpy and verify it by rendering a preview PNG yourself? Do not do (7), just say yes or no and what you would use. Keep the report under 60 lines.",
- "status": "running",
+ "status": "done",
  "starts": 1,
- "note": "started"
+ "note": "done"
 }
