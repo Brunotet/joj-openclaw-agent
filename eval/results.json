@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "task": 0,
+  "rep": 0,
+  "pass": false,
+  "note": "ne 5, in <module>\n    ns['build'](bpy, 24)\n    ~~~~~~~~~~~^^^^^^^^^\n  File \"/tmp/scene.py\", line 123, in build\n    target = mathutils.Vector((0, 0, 1.5))\n             ^^^^^^^^^\nNameError: name 'mathutils' is not defined\n"
+ },
+ {
+  "task": 1,
+  "rep": 0,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "task": 2,
+  "rep": 0,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "task": 0,
+  "rep": 1,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "task": 1,
+  "rep": 1,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "task": 2,
+  "rep": 1,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "task": "done",
+  "pass": true
+ }
+]
