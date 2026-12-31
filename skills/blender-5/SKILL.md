@@ -3,6 +3,7 @@ name: blender-5
 description: Use for any headless Blender (bpy 5) scene or animation code.
 ---
 Blender 5 bpy rules. Follow them exactly.
+- Import everything you use at the top of the code (import bpy, math, mathutils).
 - The scene starts empty. Add objects with bpy.ops.mesh.primitive_*_add(), then obj = bpy.context.active_object.
 - Animate ONLY by setting a value and calling obj.keyframe_insert(data_path='location' or 'rotation_euler' or 'scale', frame=n). Never read or write action.fcurves, action.layers, channelbags or drivers: that old API is gone. Default interpolation already eases.
 - Frames: scene.frame_start = 1; scene.frame_end = int(seconds * fps).
